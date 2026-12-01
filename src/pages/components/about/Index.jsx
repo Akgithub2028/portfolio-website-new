@@ -87,7 +87,7 @@ function About() {
         {!isMobile ? renderImageContainer() : null}
         <div className={clsx(styles.descWrapperBottom)}>
           <AppearTitle>
-            <p className="h6">I’m an AI Research Engineer studying Chemical Engineering with an AI minor at IIT Kharagpur. My independent work includes language-model post-training, faster inference for robot policies, and evidence-grounded agents.</p>
+            <p className="h6">I’m an AI Research Engineer studying Chemical Engineering with an AI minor at IIT Kharagpur. My work spans vision-language-action policies, continual learning for language models, and agents that use evidence to make decisions.</p>
           </AppearTitle>
           <div className={clsx(styles.buttonContainer)}>
             <ButtonLink href="/about" label="ABOUT ME" />

@@ -29,10 +29,10 @@ Optional Chromium checks can run with `node tests/browser.mjs` after a productio
 
 ## Pages and content
 
-- `/`: engineering introduction, research directions, animated quote, and selected work.
-- `/about`: background, experience, areas of practice, technical toolkit, and process.
-- `/projects`: NexusAgent, Nova, and the Real-Time Voice Translator.
-- `/research`: research interests, SFP, and the QLoRA study.
+- `/`: engineering introduction, research directions including Physical AI, animated quote, and selected work.
+- `/about`: background, experience, expertise, technical toolkit, and process.
+- `/projects`: Efficient-SmolVLA, NexusAgent, Nova, and the Real-Time Voice Translator.
+- `/research`: research interests including embodied AI, SFP, and the QLoRA study.
 - `/competitions`: Wunder Fund’s 2025 challenge, including the CV-recorded global rank and technical approach.
 - `/contact`: email and CV links.
 
@@ -59,9 +59,11 @@ If this directory already has an `origin` remote, use `git remote set-url origin
 
 `.gitignore` excludes installed dependencies, build output, local environment files, the previous redesign backup, and duplicate downloaded PDFs at the project root. The canonical public CV and paper are included. The sibling template directory is not needed to build or deploy this repository.
 
-## Import into Vercel manually
+## Vercel deployment
 
-Import `Akgithub2028/portfolio-website-new` from the Vercel dashboard.
+The production site is [aayaannk.vercel.app](https://aayaannk.vercel.app). The Vercel project uses `main` as its production branch. With the GitHub integration connected, pushes to `main` trigger a production deployment. Match the commit in Vercel’s **Deployments** tab to confirm which version is live.
+
+To recreate the Vercel project, import `Akgithub2028/portfolio-website-new` from the dashboard and select `main` as the production branch.
 
 | Setting | Value |
 | --- | --- |
@@ -75,7 +77,7 @@ Import `Akgithub2028/portfolio-website-new` from the Vercel dashboard.
 
 `vercel.json` declares the framework and build/install commands. Build-time dependencies are explicitly installed for Sass and GLSL processing. Routing and response headers live in `next.config.js`; there is no separate trailing-slash override. This preserves the Next.js routes and serves the SFP paper as an inline PDF.
 
-`NEXT_PUBLIC_SITE_URL` is optional and only adds canonical metadata for a final domain. Copy `.env.example` to `.env.local` for local use, or set the variable in Vercel after choosing your domain. The site builds and runs without it.
+`NEXT_PUBLIC_SITE_URL` optionally overrides the default canonical origin, `https://aayaannk.vercel.app`. Set it in Vercel if the production domain changes.
 
 The portfolio has no backend credentials to configure. The Voice Translator demonstration remains a separate linked application.
 

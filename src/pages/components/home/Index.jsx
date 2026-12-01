@@ -8,7 +8,7 @@ import styles from '@src/pages/components/home/styles/home.module.scss';
 import useIsMobile from '@src/hooks/useIsMobile';
 import { useIsomorphicLayoutEffect } from '@src/hooks/useIsomorphicLayoutEffect';
 
-const introduction = 'I study how language models retain knowledge, how robot policies can replan faster, and how agents can ground decisions in evidence.';
+const introduction = 'I work on physical AI, language model post-training, and evidence-grounded agents. My robotics research tests how quickly policies can replan in simulation.';
 
 const moveRect = (rect, direction, gridWidth, gridHeight) => {
   const moveMap = {

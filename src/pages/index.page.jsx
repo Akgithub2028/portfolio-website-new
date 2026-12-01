@@ -6,7 +6,7 @@ import Projects from '@src/pages/components/projects/Index';
 import Clients from '@src/pages/components/clients/Index';
 import CustomHead from '@src/components/dom/CustomHead';
 
-const keywords = ['Aayaann Kausar', 'AI Research Engineer', 'IIT Kharagpur', 'LLM post-training', 'SmolVLA', 'LangGraph'];
+const keywords = ['Aayaann Kausar', 'AI Research Engineer', 'IIT Kharagpur', 'Physical AI', 'Robotics', 'SmolVLA', 'LLM post-training', 'LangGraph'];
 
 function Page() {
   return (

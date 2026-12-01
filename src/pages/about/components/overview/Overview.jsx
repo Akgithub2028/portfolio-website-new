@@ -1,4 +1,5 @@
 import clsx from 'clsx';
+import Link from 'next/link';
 import styles from '@src/pages/about/components/overview/styles/overview.module.scss';
 
 export default function Overview() {
@@ -7,7 +8,7 @@ export default function Overview() {
     <p className={clsx(styles.text, 'p-l', styles.myStory)}>Background</p>
     <div className={styles.desc}>
       <p className="h6">I’m a Chemical Engineering undergraduate at IIT Kharagpur, pursuing a minor in Artificial Intelligence. In my independent research, I use controlled fine-tuning experiments to study why language models forget earlier tasks. I’ve also verified a conditional forgetting bound in Lean 4.</p>
-      <p className={clsx(styles.paddingTop, 'h6')}>Inference efficiency is another focus. For Efficient-SmolVLA, I profiled a vision-language-action policy on a Tesla T4, then used matched simulator episodes to measure how cheaper replanning affected task success. With NexusAgent and Nova, I build and evaluate agents that retrieve evidence and expose their decisions for review.</p>
+      <p className={clsx(styles.paddingTop, 'h6')}>My work in physical AI focuses on how quickly robot policies can respond to new observations. In <Link className={styles.projectLink} href="/projects/efficient-smolvla">Efficient-SmolVLA</Link>, I measured replanning latency on a Tesla T4 and compared task success on the same simulated manipulation tasks. I also build evidence-grounded agent workflows with NexusAgent and Nova.</p>
       <h4 className={clsx(styles.paddingTop, 'h6', 'bold')}>Summer Research Intern · IIIT Bangalore</h4>
       <p className="p-l"><time dateTime="2025-05">May</time>–<time dateTime="2025-08">August 2025</time></p>
       <p className="h6">I benchmarked INT8 DistilBERT on CICIDS2018, measuring 2.41× faster CPU inference and 91% accuracy versus 96% in FP32 on 500 samples. I also exported attention tensors for Vitis HLS FPGA prototyping.</p>

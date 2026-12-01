@@ -42,16 +42,18 @@ try{
   }
   if(path==='/research'){
    const interests=await evaluate(`(()=>{const s=document.getElementById('research-interests');return {text:s.textContent,topics:[...s.querySelectorAll('dt')].map(n=>n.textContent),width:s.getBoundingClientRect().width,viewport:document.querySelector('main').clientWidth};})()`);
-   assert.equal(interests.topics.length,4);assert.ok(interests.text.includes('open to exploring'),'topics are framed as future research interests');
-   for(const topic of ['Autonomous Scientific Discovery','Self-Improving Agents','Large Language Models (LLMs)','Reinforcement Learning'])assert.ok(interests.topics.includes(topic));
+   assert.equal(interests.topics.length,5);assert.ok(interests.text.includes('open to exploring'),'topics are framed as future research interests');
+   for(const topic of ['Embodied AI & Robot Learning','Autonomous Scientific Discovery','Self-Improving Agents','Large Language Models (LLMs)','Reinforcement Learning'])assert.ok(interests.topics.includes(topic));
    assert.ok(interests.width<=interests.viewport+1,'research interests fit the viewport');
    await evaluate(`(()=>{const s=document.getElementById('research-interests');document.querySelector('main').scrollTop+=s.getBoundingClientRect().top-70;})()`);await sleep(750);
    await mkdir('/tmp/portfolio-refinement-screenshots',{recursive:true});const shot=await call('Page.captureScreenshot',{format:'png'});await writeFile('/tmp/portfolio-refinement-screenshots/research-interests-'+(await evaluate('innerWidth'))+'.png',Buffer.from(shot.data,'base64'));
   }
   if(path==='/about'){
    const toolkit=await evaluate(`(()=>{const s=document.getElementById('technical-toolkit');return {text:s.textContent,groups:s.querySelectorAll('dt').length,width:s.getBoundingClientRect().width,viewport:document.querySelector('main').clientWidth};})()`);
-   for(const tool of ['PyTorch','QLoRA','LangGraph','FastAPI','Whisper','PostgreSQL','Docker','Lean 4','Also exploring'])assert.ok(toolkit.text.includes(tool),tool+' appears in the technical toolkit');
-   assert.equal(toolkit.groups,7);assert.ok(toolkit.width<=toolkit.viewport+1);
+   for(const tool of ['Robot policies & simulation','SmolVLA','LeRobot','MuJoCo','LIBERO-Spatial','CUDA Graphs','PyTorch','QLoRA','LangGraph','FastAPI','Whisper','PostgreSQL','Docker','Lean 4','Also exploring'])assert.ok(toolkit.text.includes(tool),tool+' appears in the technical toolkit');
+   assert.equal(toolkit.groups,9);
+   const expertise=await evaluate(`[...document.querySelectorAll('#expertise h6')].map(node=>node.textContent)`);
+   assert.deepEqual(expertise,['Physical AI & robotics','AI agents & retrieval','Model adaptation & inference','Speech & streaming']);assert.ok(toolkit.width<=toolkit.viewport+1);
    await evaluate(`(()=>{const s=document.getElementById('technical-toolkit');document.querySelector('main').scrollTop+=s.getBoundingClientRect().top-100;})()`);await sleep(750);
    await mkdir('/tmp/portfolio-refinement-screenshots',{recursive:true});const shot=await call('Page.captureScreenshot',{format:'png'});await writeFile('/tmp/portfolio-refinement-screenshots/toolkit-'+(await evaluate('innerWidth'))+'.png',Buffer.from(shot.data,'base64'));
   }

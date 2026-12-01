@@ -210,6 +210,19 @@
       right: calc(var(--layout-columns-gap) * -1);
     }
   }
+  .robotStudy {
+    position: relative;
+    display: block;
+    width: 100%;
+    height: 100%;
+    border-radius: inherit;
+
+    img {
+      border-radius: inherit;
+      object-fit: cover;
+    }
+
+  }
   .fifthEmpty {
     position: relative;
     grid-column: 11 / 17;

@@ -1,14 +1,36 @@
 const containt = [
   {
+    smallTitle: "Robotics",
+    bigTitle: "Physical AI & robotics",
+    desc: [
+      <p key="robotics-policy" className="p-l">I evaluate vision-language-action policies for robotic manipulation in simulation.</p>,
+      <p key="robotics-evaluation" className="p-l">In Efficient-SmolVLA, I profiled replanning on a Tesla T4 and compared task success across matched LIBERO-Spatial rollouts.</p>,
+    ],
+    options: [
+      {
+        title: "Vision-language-action policies",
+        desc: "SmolVLA uses images, language instructions, and robot state to predict actions.",
+      },
+      {
+        title: "Closed-loop simulation",
+        desc: "LeRobot and MuJoCo rollouts pair policies on identical LIBERO-Spatial tasks and initial states.",
+      },
+      {
+        title: "GPU inference profiling",
+        desc: "I measured the effect of FP16, CUDA Graph replay, and fewer integration steps on replanning latency.",
+      },
+      {
+        title: "Rollout analysis",
+        desc: "I compared task success, latency, and gripper action traces to understand changes in policy behavior.",
+      },
+    ],
+  },
+  {
     smallTitle: "Agents",
     bigTitle: "AI agents & retrieval",
     desc: [
       <div key="0-desc-0" className="p-l">{"I design multi-agent systems that connect retrieval, tools, and data."}</div>,
       <div key="0-desc-1" className="p-l">{"NexusAgent and Nova turn these components into traceable workflows."}</div>,
-    ],
-    descMobile: [
-      <div key="0-descMobile-0" className="p-l">{"I design multi-agent systems that connect retrieval, tools, and data."}</div>,
-      <div key="0-descMobile-1" className="p-l">{"NexusAgent and Nova turn these components into traceable workflows."}</div>,
     ],
     options: [
       {
@@ -34,11 +56,6 @@ const containt = [
     bigTitle: "Model adaptation & inference",
     desc: [
       <div key="1-desc-0" className="p-l">{"I fine-tune language models and study adaptation and knowledge retention."}</div>,
-      <div key="1-desc-1" className="p-l">{"I also profile robot policies and measure the trade-offs between latency and task success."}</div>,
-    ],
-    descMobile: [
-      <div key="1-descMobile-0" className="p-l">{"I fine-tune language models and study adaptation and knowledge retention."}</div>,
-      <div key="1-descMobile-1" className="p-l">{"I also profile robot policies and measure the trade-offs between latency and task success."}</div>,
     ],
     options: [
       {
@@ -48,10 +65,6 @@ const containt = [
       {
         "title": "Continual learning",
         "desc": "PCA-ranked activation drift and Subspace Feature Preservation."
-      },
-      {
-        "title": "Embodied AI inference",
-        "desc": "SmolVLA profiling on a Tesla T4, CUDA Graph replay, and paired LIBERO-Spatial rollouts."
       },
       {
         "title": "Sequence modelling",
@@ -73,10 +86,6 @@ const containt = [
     desc: [
       <div key="2-desc-0" className="p-l">{"I build multilingual speech pipelines with explicit turn control."}</div>,
       <div key="2-desc-1" className="p-l">{"The work connects capture, recognition, translation, and synthesis."}</div>,
-    ],
-    descMobile: [
-      <div key="2-descMobile-0" className="p-l">{"I build multilingual speech pipelines with explicit turn control."}</div>,
-      <div key="2-descMobile-1" className="p-l">{"The work connects capture, recognition, translation, and synthesis."}</div>,
     ],
     options: [
       {

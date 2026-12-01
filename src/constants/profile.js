@@ -3,6 +3,7 @@ export default {
   "person": {
     "name": "Aayaann Kausar",
     "identity": "AI Research Engineer",
+    "website": "https://aayaannk.vercel.app",
     "email": "aayaannkausar@gmail.com",
     "github": "https://github.com/Akgithub2028",
     "linkedin": "https://www.linkedin.com/in/aayaann-kausar-8b2813344/",

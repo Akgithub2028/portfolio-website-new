@@ -1,4 +1,4 @@
-import { Fragment, memo, useCallback, useRef } from 'react';
+import { memo, useCallback, useRef } from 'react';
 
 import AppearByWords from '@src/components/animationComponents/appearByWords/Index';
 import AppearTitle from '@src/components/animationComponents/appearTitle/Index';
@@ -17,7 +17,7 @@ import { useWindowSize } from '@darkroom.engineering/hamo';
 
 /* eslint-disable react/no-array-index-key */
 
-const colors = ['#8A2BE2', '#FFFF00', '#DC143C'];
+const colors = ['#008E89', '#8A2BE2', '#FFFF00', '#DC143C'];
 
 const areEqual = () => true;
 
@@ -52,6 +52,7 @@ const Other = memo(({ setPortals }) => {
 
         shapesRef.current.forEach((shapeRef, index) => {
           if (shapeRef) {
+            const isLast = index === containt.length - 1;
             gsap.set(shapeRef, {
               yPercent: -100,
             });
@@ -81,7 +82,7 @@ const Other = memo(({ setPortals }) => {
                   }
                 },
                 onLeave: () => {
-                  if (index === 2) {
+                  if (isLast) {
                     gsap.set(shapeRef, {
                       yPercent: 0,
                     });
@@ -94,7 +95,7 @@ const Other = memo(({ setPortals }) => {
                   }
                 },
                 onEnterBack: () => {
-                  if (index !== 2) {
+                  if (!isLast) {
                     gsap.set(shapeRef, {
                       yPercent: -100,
                       overwrite: true,
@@ -180,7 +181,7 @@ const Other = memo(({ setPortals }) => {
   }, []);
 
   return (
-    <section ref={rootRef} className={clsx(styles.root, 'layout-block-inner')}>
+    <section ref={rootRef} id="expertise" className={clsx(styles.root, 'layout-block-inner')}>
       <div className={styles.topContainer}>
         <h1 className={clsx(styles.text, 'h1')}>
           <AppearByWords>Expertise</AppearByWords>
@@ -232,21 +233,7 @@ const Other = memo(({ setPortals }) => {
                 <AppearTitle>
                   <h6 className="h6">{category.bigTitle}</h6>
                 </AppearTitle>
-                {isMobile ? (
-                  <AppearTitle>
-                    {category.descMobile.map((descMobile, idx) => (
-                      <Fragment key={`services-descMobile-${idx}`}>{descMobile}</Fragment>
-                    ))}
-                  </AppearTitle>
-                ) : null}
-
-                {!isMobile ? (
-                  <AppearTitle>
-                    {category.desc.map((desc, idx) => (
-                      <Fragment key={`services-desc-${idx}`}>{desc}</Fragment>
-                    ))}
-                  </AppearTitle>
-                ) : null}
+                <AppearTitle>{category.desc}</AppearTitle>
                 <div className={styles.options}>
                   {category.options.map((option, optionIndex) => (
                     <div

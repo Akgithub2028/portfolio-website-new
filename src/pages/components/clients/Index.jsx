@@ -1,6 +1,8 @@
 import AppearByWords from '@src/components/animationComponents/appearByWords/Index';
 import AppearTitle from '@src/components/animationComponents/appearTitle/Index';
 import Badge from '@src/pages/components/clients/components/Badge';
+import Image from 'next/image';
+import Link from 'next/link';
 import clsx from 'clsx';
 import { gsap } from 'gsap';
 import styles from '@src/pages/components/clients/styles/clients.module.scss';
@@ -8,6 +10,17 @@ import useIsMobile from '@src/hooks/useIsMobile';
 import { useIsomorphicLayoutEffect } from '@src/hooks/useIsomorphicLayoutEffect';
 import { useRef } from 'react';
 import { useWindowSize } from '@darkroom.engineering/hamo';
+
+function RoboticsDirection() {
+  return (
+    <>
+      <AppearTitle><h4 className={clsx('h4', 'bold')}>Physical AI</h4></AppearTitle>
+      <AppearTitle>
+        <p className="p-l">I study how robot policies trade off replanning speed and task success. Efficient-SmolVLA pairs GPU profiling with simulated manipulation rollouts.</p>
+      </AppearTitle>
+    </>
+  );
+}
 
 function Clients() {
   const isMobile = useIsMobile();
@@ -137,9 +150,8 @@ function Clients() {
 <div className="p-l">{"guarded SQL, and evidence review"}</div>
 <div className="p-l">{"through LangGraph workflows."}</div>
 <div className="p-l">{"I build agents with explicit tool"}</div>
-<div className="p-l">{"permissions and traceable decisions,"}</div>
-<div className="p-l">{"and evaluate them against defined"}</div>
-<div className="p-l">{"tasks and failure cases."}</div>
+<div className="p-l">{"permissions and traceable decisions."}</div>
+<div className="p-l">{"Nova applies these ideas to literature review and hypothesis critique."}</div>
           </AppearTitle>
         </div>
       ) : null}
@@ -162,9 +174,8 @@ function Clients() {
 <div className="p-l">{"guarded SQL, and evidence review"}</div>
 <div className="p-l">{"through LangGraph workflows."}</div>
 <div className="p-l">{"I build agents with explicit tool"}</div>
-<div className="p-l">{"permissions and traceable decisions,"}</div>
-<div className="p-l">{"and evaluate them against defined"}</div>
-<div className="p-l">{"tasks and failure cases."}</div>
+<div className="p-l">{"permissions and traceable decisions."}</div>
+<div className="p-l">{"Nova applies these ideas to literature review and hypothesis critique."}</div>
             </AppearTitle>
           </div>
           <div className={styles.fourthEmpty} />
@@ -182,23 +193,19 @@ function Clients() {
         }}
         className={styles.third}
       >
-        <Badge name="discovery" />
+        <Link className={styles.robotStudy} href="/projects/efficient-smolvla" aria-label="View the Efficient-SmolVLA case study">
+          <Image
+            src="/images/projects/efficient-smolvla-robot.webp"
+            alt="A simulated robot arm moving a bowl onto a plate"
+            fill
+            sizes="(max-width: 768px) 80vw, 30vw"
+          />
+        </Link>
       </div>
       {isMobile ? <div className={styles.mobileEmptySecond} /> : null}
       {isMobile ? (
         <div className={styles.textMobile}>
-          <AppearTitle>
-            <h4 className={clsx('h4', 'bold')}>Scientific discovery</h4>
-          </AppearTitle>
-          <AppearTitle>
-            <div className="p-l">{"Nova turns a research question into"}</div>
-<div className="p-l">{"literature review, competing hypotheses,"}</div>
-<div className="p-l">{"and iterative critique."}</div>
-<div className="p-l">{"I’m interested in how agents can help"}</div>
-<div className="p-l">{"scientists explore ideas and design"}</div>
-<div className="p-l">{"experiments, with human judgement"}</div>
-<div className="p-l">{"guiding what deserves testing."}</div>
-          </AppearTitle>
+          <RoboticsDirection />
         </div>
       ) : null}
       {!isMobile ? (
@@ -213,18 +220,7 @@ function Clients() {
             <AppearTitle>
               <h6 className="h6">03</h6>
             </AppearTitle>
-            <AppearTitle>
-              <h4 className={clsx('h4', 'bold', styles.title)}>Scientific discovery</h4>
-            </AppearTitle>
-            <AppearTitle>
-              <div className="p-l">{"Nova turns a research question into"}</div>
-<div className="p-l">{"literature review, competing hypotheses,"}</div>
-<div className="p-l">{"and iterative critique."}</div>
-<div className="p-l">{"I’m interested in how agents can help"}</div>
-<div className="p-l">{"scientists explore ideas and design"}</div>
-<div className="p-l">{"experiments, with human judgement"}</div>
-<div className="p-l">{"guiding what deserves testing."}</div>
-            </AppearTitle>
+            <RoboticsDirection />
           </div>
         </>
       ) : null}

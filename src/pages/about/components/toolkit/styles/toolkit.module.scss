@@ -24,6 +24,10 @@
   dd {color: #555b53; line-height: 1.8;}
 }
 .exploring {padding-top: 1.7vw; border-top: 1px solid rgba(40,40,43,.2); color: #61675d;}
+.projectLink {
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+}
 
 @include mobile {
   .heading {grid-template-columns: 1fr; gap: 4vw; padding-bottom: 7vw;}

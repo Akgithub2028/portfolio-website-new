@@ -18,9 +18,10 @@ import { useShallow } from 'zustand/react/shallow';
 import { useStore } from '@src/store';
 import { useWindowSize } from '@darkroom.engineering/hamo';
 
-const seo = {title:'Aayaann Kausar — Research',description:"Independent studies of continual learning, representation drift, and QLoRA adaptation, with methods, results, and evaluation limits.",keywords:['Aayaann Kausar','Continual learning','LLM fine-tuning','QLoRA','Representation drift']};
+const seo = {title:'Aayaann Kausar — Research',description:'Research interests in embodied AI, continual learning, reasoning agents, and scientific discovery, with studies of representation drift and QLoRA adaptation.',keywords:['Aayaann Kausar','Embodied AI','Robot learning','Continual learning','LLM fine-tuning','QLoRA','Representation drift']};
 
 const interests = [
+  {title: 'Embodied AI & Robot Learning', description: 'How vision-language-action policies respond to new observations during manipulation, and how latency and task success change across simulated tasks.', project: '/projects/efficient-smolvla'},
   {title: 'Autonomous Scientific Discovery', description: 'Literature-grounded hypothesis generation, experimental design, and human–AI collaboration in scientific discovery.'},
   {title: 'Self-Improving Agents', description: 'Feedback-driven adaptation, agent memory, and tool use, evaluated for reliable improvement across tasks.'},
   {title: 'Large Language Models (LLMs)', description: 'Post-training and continual learning, particularly representation dynamics, knowledge retention, and robust generalisation.'},
@@ -77,12 +78,15 @@ function Page() {
       <section id="research-interests" aria-labelledby="research-interests-title" className={clsx(interestsStyles.root, 'layout-block-inner')}>
         <div className={interestsStyles.heading}>
           <AppearTitle><h2 id="research-interests-title" className="h2">Research interests</h2></AppearTitle>
-          <p className="h6">Directions I am open to exploring through research and collaboration.</p>
+          <p className="h6">Current research and directions I am open to exploring through collaboration.</p>
         </div>
         <dl className={interestsStyles.groups}>
           {interests.map(interest => <div key={interest.title} className={interestsStyles.group}>
             <dt><AppearTitle><h3 className="h5">{interest.title}</h3></AppearTitle></dt>
-            <dd><AppearTitle><p className="p-l">{interest.description}</p></AppearTitle></dd>
+            <dd>
+              <AppearTitle><p className="p-l">{interest.description}</p></AppearTitle>
+              {interest.project && <Link className={clsx(interestsStyles.projectLink, 'p-l')} href={interest.project}>Read the Efficient-SmolVLA case study</Link>}
+            </dd>
           </div>)}
         </dl>
       </section>
