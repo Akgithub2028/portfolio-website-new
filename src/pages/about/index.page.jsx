@@ -6,7 +6,7 @@ import Process from '@src/pages/about/components/process/Process';
 import Toolkit from '@src/pages/about/components/toolkit/Toolkit';
 import CustomHead from '@src/components/dom/CustomHead';
 
-const seo = {title:'Aayaann Kausar — About',description:"AI engineering and independent research by Aayaann Kausar: multi-agent systems, LLM fine-tuning, multilingual speech, and sequence modelling.",keywords:['Aayaann Kausar','IIT Kharagpur','AI engineering','Independent research']};
+const seo = {title:'Aayaann Kausar — About',description:'Aayaann Kausar is an AI Research Engineer and IIT Kharagpur undergraduate. His work spans LLM post-training, GPU inference profiling, and evidence-grounded agents.',keywords:['Aayaann Kausar','IIT Kharagpur','AI Research Engineer','SmolVLA','LLM post-training']};
 function Page() {
   return (
     <>

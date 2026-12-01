@@ -7,7 +7,7 @@ export default function Toolkit() {
   return <section id="technical-toolkit" aria-labelledby="toolkit-title" className={clsx(styles.root, 'layout-block-inner')}>
     <div className={styles.heading}>
       <AppearTitle><h2 id="toolkit-title" className="h2">Technical toolkit</h2></AppearTitle>
-      <p className="h6">Tools I use across model training, agent workflows, speech systems, and evaluation.</p>
+      <p className="h6">Tools I use for model training, GPU profiling, agent workflows, and evaluation.</p>
     </div>
     <dl className={styles.groups}>
       {toolkit.map(group => <div key={group.title} className={styles.group}>

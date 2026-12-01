@@ -16,7 +16,7 @@ import { useShallow } from 'zustand/react/shallow';
 import { useStore } from '@src/store';
 import { useWindowSize } from '@darkroom.engineering/hamo';
 
-const seo = {title:'Aayaann Kausar — Projects',description:"Independent AI engineering projects in multi-agent systems, retrieval, and multilingual speech, with implementation details and measured results.",keywords:['AI engineering','NexusAgent','Nova','Speech AI']};
+const seo = {title:'Aayaann Kausar — Projects',description:'Independent projects in embodied AI inference, evidence-grounded agents, and multilingual speech, with implementation details and measured results.',keywords:['AI engineering','Efficient-SmolVLA','NexusAgent','Nova','Speech AI']};
 
 function Page() {
   const isMobile = useIsMobile();
@@ -89,7 +89,7 @@ function Page() {
                     <h3 className={clsx(styles.text, 'h3')}>{project.title}</h3>
                   </div>
                   <div className={styles.imageContainer}>
-                    <Image priority={index === 0} sizes="100%" src={project.img} fill alt={project.title} />
+                    <Image priority={index === 0} sizes="100%" src={project.img} fill alt={project.coverAlt || project.title} />
                   </div>
                 </div>
               </div>
@@ -105,7 +105,7 @@ function Page() {
                   className={index === 0 ? styles.firstCard : index === projects.length - 1 ? styles.lastCard : undefined}
                   src={project.img}
                   fill
-                  alt={project.title}
+                  alt=""
                 />
               </div>
             </Link>

@@ -6,7 +6,7 @@ export const toolkit = [
   {title: 'Speech & applications', tools: ['Whisper', 'ElevenLabs', 'AudioWorklet', 'Web Audio API', 'WebSockets', 'React', 'Next.js']},
   {title: 'APIs & data', tools: ['FastAPI', 'asyncio', 'Pydantic', 'PostgreSQL', 'MySQL', 'Redis', 'SQLAlchemy', 'SQLGlot']},
   {title: 'Evaluation & verification', tools: ['LangSmith', 'ROUGE-L', 'BERTScore', 'Lean 4', 'pytest', 'Playwright', 'Matplotlib']},
-  {title: 'Deployment & tooling', tools: ['Docker', 'Linux', 'Git', 'GitHub Actions', 'Vercel', 'Render']},
+  {title: 'Inference & deployment', tools: ['CUDA', 'CUDA Graphs', 'FP16', 'INT8', 'ONNX', 'LeRobot', 'LIBERO', 'Docker', 'Linux', 'Git', 'GitHub Actions', 'Vercel', 'Render']},
 ];
 
 // The original profile describes these as exploration rather than deployed project experience.

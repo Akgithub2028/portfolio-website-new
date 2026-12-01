@@ -6,12 +6,12 @@ import Projects from '@src/pages/components/projects/Index';
 import Clients from '@src/pages/components/clients/Index';
 import CustomHead from '@src/components/dom/CustomHead';
 
-const seo = {title:'Aayaann Kausar — AI Engineer & Researcher',description:"AI agents, speech systems, and research on LLM adaptation and continual learning. Independent work by Aayaann Kausar at IIT Kharagpur.",keywords:['Aayaann Kausar','AI Engineer','AI Researcher','IIT Kharagpur','LLM','LangGraph']};
+const keywords = ['Aayaann Kausar', 'AI Research Engineer', 'IIT Kharagpur', 'LLM post-training', 'SmolVLA', 'LangGraph'];
 
 function Page() {
   return (
     <>
-      <CustomHead {...seo} />
+      <CustomHead keywords={keywords} />
       <Home />
       <About />
       <Clients />

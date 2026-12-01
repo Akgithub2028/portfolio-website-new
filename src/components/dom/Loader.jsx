@@ -1,6 +1,7 @@
 import SplitType from 'split-type';
 import clsx from 'clsx';
 import gsap from 'gsap';
+import profile from '@src/constants/profile';
 import styles from '@src/components/dom/styles/loader.module.scss';
 import { useIsomorphicLayoutEffect } from '@src/hooks/useIsomorphicLayoutEffect';
 import { useRef } from 'react';
@@ -171,7 +172,7 @@ function Loader() {
         {!introOut && (
           <div className={styles.shortNameContainer}>
             <h2 ref={shortNameRef} className={clsx(styles.shortName, 'h2')}>
-              AI Engineer & Researcher
+              {profile.person.identity}
             </h2>
           </div>
         )}

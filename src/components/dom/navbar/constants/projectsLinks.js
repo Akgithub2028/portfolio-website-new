@@ -1,1 +1,5 @@
-export default [{title:'NexusAgent',href:'/projects/nexusagent'},{title:'Nova',href:'/projects/nova'},{title:'Voice Translator',href:'/projects/voice-translator'}];
+import projects from '@src/constants/projects';
+
+export default projects
+  .filter(project => project.kind === 'engineering')
+  .map(project => ({ title: project.menuTitle || project.title, href: project.link }));

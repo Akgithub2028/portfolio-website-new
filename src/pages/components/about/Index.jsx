@@ -81,29 +81,14 @@ function About() {
         {isMobile ? renderImageContainer() : null}
         <div className={clsx(styles.descWrapper)} ref={animatedImageRef}>
           <AppearTitle>
-            <div className="p-l">Research gives me a question.</div>
-            <div className="p-l">Engineering gives me a way to test it.</div>
-            <div className="p-l">My work moves between the two.</div>
+            <p className="p-l">I use controlled experiments to measure what changes when a model learns a new task or runs under a tighter compute budget.</p>
           </AppearTitle>
         </div>
         {!isMobile ? renderImageContainer() : null}
         <div className={clsx(styles.descWrapperBottom)}>
-          {!isMobile ? (
-            <AppearTitle key="desktop-descWrapperBottom">
-              <h6 className="h6">An AI engineer and independent researcher</h6>
-              <h6 className="h6">at IIT Kharagpur, studying Chemical Engineering</h6>
-              <h6 className="h6">with a minor in Artificial Intelligence.</h6>
-              <h6 className="h6">My work spans agents, speech systems,</h6>
-              <h6 className="h6">and language-model adaptation.</h6>
-            </AppearTitle>
-          ) : (
-            <AppearTitle key="mobile-descWrapperBottom">
-              <h6 className="h6">An AI engineer and independent researcher at IIT Kharagpur,</h6>
-              <h6 className="h6">studying Chemical Engineering with a minor in Artificial Intelligence.</h6>
-              <h6 className="h6">My work spans agents, speech systems,</h6>
-              <h6 className="h6">and language-model adaptation.</h6>
-            </AppearTitle>
-          )}
+          <AppearTitle>
+            <p className="h6">I’m an AI Research Engineer studying Chemical Engineering with an AI minor at IIT Kharagpur. My independent work includes language-model post-training, faster inference for robot policies, and evidence-grounded agents.</p>
+          </AppearTitle>
           <div className={clsx(styles.buttonContainer)}>
             <ButtonLink href="/about" label="ABOUT ME" />
           </div>

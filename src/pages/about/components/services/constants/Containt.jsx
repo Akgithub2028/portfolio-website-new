@@ -31,14 +31,14 @@ const containt = [
   },
   {
     smallTitle: "Models",
-    bigTitle: "LLM training & research",
+    bigTitle: "Model adaptation & inference",
     desc: [
       <div key="1-desc-0" className="p-l">{"I fine-tune language models and study adaptation and knowledge retention."}</div>,
-      <div key="1-desc-1" className="p-l">{"The work spans QLoRA, representation analysis, and sequence modelling."}</div>,
+      <div key="1-desc-1" className="p-l">{"I also profile robot policies and measure the trade-offs between latency and task success."}</div>,
     ],
     descMobile: [
       <div key="1-descMobile-0" className="p-l">{"I fine-tune language models and study adaptation and knowledge retention."}</div>,
-      <div key="1-descMobile-1" className="p-l">{"The work spans QLoRA, representation analysis, and sequence modelling."}</div>,
+      <div key="1-descMobile-1" className="p-l">{"I also profile robot policies and measure the trade-offs between latency and task success."}</div>,
     ],
     options: [
       {
@@ -48,6 +48,10 @@ const containt = [
       {
         "title": "Continual learning",
         "desc": "PCA-ranked activation drift and Subspace Feature Preservation."
+      },
+      {
+        "title": "Embodied AI inference",
+        "desc": "SmolVLA profiling on a Tesla T4, CUDA Graph replay, and paired LIBERO-Spatial rollouts."
       },
       {
         "title": "Sequence modelling",

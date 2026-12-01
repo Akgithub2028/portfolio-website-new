@@ -24,12 +24,13 @@ test('literal application media references resolve without creator portraits or 
 });
 test('displayed source has the owner identity and no template placeholders',async()=>{
  for(const file of sourceFiles.filter(p=>/\.(js|jsx)$/.test(p))){const text=await readFile(file,'utf8');assert.doesNotMatch(text,/Evangelos|vaggelis|Giats2498|giats\.me|Thessaloniki|Greece|Lorem ipsum|Company [1-4]|example\.com/);}
- const head=await read('src/components/dom/CustomHead.jsx');assert.match(head,/profile\.person\.name/);assert.match(head,/AI Engineer & Independent Researcher/);
+ const head=await read('src/components/dom/CustomHead.jsx');assert.match(head,/profile\.person\.name/);assert.match(head,/jobTitle:profile\.person\.identity/);
+ const profile=await read('src/constants/profile.js');assert.match(profile,/"identity": "AI Research Engineer"/);
  const cv=await readFile(resolve(root,'public/cv/CV_Aayaann_Kausar.pdf'));assert.equal(cv.subarray(0,5).toString(),'%PDF-');
 });
-test('engineering and research data contain five actual works with consistent routes',async()=>{
+test('engineering and research data contain six actual works with consistent routes',async()=>{
  const module=await read('src/constants/projects.js');const projects=JSON.parse(module.slice(module.indexOf('['),module.lastIndexOf(']')+1));
- assert.deepEqual(projects.map(p=>p.id),['nexusagent','nova','voice-translator','sfp','qlora']);
+ assert.deepEqual(projects.map(p=>p.id),['efficient-smolvla','nexusagent','nova','voice-translator','sfp','qlora']);
  for(const p of projects){assert.equal(p.link,`/${p.kind==='research'?'research':'projects'}/${p.id}`);assert.ok(p.liveLink.startsWith('https://github.com/Akgithub2028/'));assert.ok(p.desc.length>=3);for(const image of p.images)assert.ok(await exists(resolve(root,'public','.'+image.src)));}
  for(const path of ['src/pages/index.page.jsx','src/pages/about/index.page.jsx','src/pages/projects/index.page.jsx','src/pages/projects/[id].page.jsx','src/pages/research/index.page.jsx','src/pages/research/[id].page.jsx','src/pages/contact/index.page.jsx','src/pages/competitions/index.page.jsx'])assert.ok(await exists(resolve(root,path)));
 });
@@ -67,8 +68,8 @@ test('Next 16 keeps Webpack shader loading and template-compatible React',async(
 
 test('production output includes the real research studies', {skip: !(await exists(resolve(root,'.next/prerender-manifest.json')))}, async()=>{
  const prerender=JSON.parse(await read('.next/prerender-manifest.json'));
- for(const route of ['/projects/nexusagent','/projects/nova','/projects/voice-translator','/research/sfp','/research/qlora'])assert.ok(prerender.routes[route],route+' was generated');
- for(const route of ['/research/nexusagent','/research/nova','/research/voice-translator'])assert.ok(!prerender.routes[route],route+' must not be generated as research');
+ for(const route of ['/projects/efficient-smolvla','/projects/nexusagent','/projects/nova','/projects/voice-translator','/research/sfp','/research/qlora'])assert.ok(prerender.routes[route],route+' was generated');
+ for(const route of ['/research/efficient-smolvla','/research/nexusagent','/research/nova','/research/voice-translator'])assert.ok(!prerender.routes[route],route+' must not be generated as research');
  const pages=JSON.parse(await read('.next/server/pages-manifest.json'));
  for(const route of ['/','/about','/contact','/projects','/research','/competitions']){assert.ok(pages[route],route+' is published');assert.ok(await exists(resolve(root,'.next/server',pages[route])),route+' output exists');}
 });

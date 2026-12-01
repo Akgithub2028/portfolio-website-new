@@ -1,5 +1,59 @@
 const projects = [
   {
+    "id": "efficient-smolvla",
+    "title": "Efficient-SmolVLA",
+    "img": "/images/projects/efficient-smolvla-cover.webp",
+    "coverAlt": "The SmolVLA robot holding a black bowl above the plate in a LIBERO-Spatial simulation.",
+    "link": "/projects/efficient-smolvla",
+    "date": "Oct — Nov 2026",
+    "liveLink": "https://github.com/Akgithub2028/Efficient-SmolVLA",
+    "paperLink": "https://github.com/Akgithub2028/Efficient-SmolVLA/blob/main/paper/main.pdf",
+    "sourceLabel": "READ PAPER",
+    "company": "Independent inference study",
+    "kind": "engineering",
+    "images": [
+      {
+        "src": "/images/projects/efficient-smolvla-rollout.mp4",
+        "tag": "video",
+        "poster": "/images/projects/efficient-smolvla-robot.webp",
+        "caption": "Recorded LIBERO-Spatial rollout. The three-step FP16 policy places the black bowl on the plate and reaches the goal in 76 actions."
+      },
+      {
+        "src": "/images/projects/efficient-smolvla-latency.webp",
+        "tag": "big",
+        "alt": "Median isolated replan latency on a Tesla T4: 789 ms for the released policy, 245 ms for three-step FP16 eager, and 112 ms for three-step FP16 with CUDA Graphs."
+      },
+      {
+        "src": "/images/projects/efficient-smolvla-pipeline.png",
+        "tag": "big",
+        "alt": "SmolVLA replanning pipeline from camera and language observations through the cached prefix and action expert to control in the LIBERO simulator."
+      }
+    ],
+    "desc": [
+      "How much faster can a robot policy replan while still completing its tasks? I profiled the released SmolVLA checkpoint on a Tesla T4 and tested inference changes on 10 simulated LIBERO-Spatial tasks using the same pretrained weights.",
+      "Profiling showed that BF16 execution and repeated CUDA kernel launches slowed the action-generation loop on the T4. Three FP16 Euler steps with CUDA Graph replay cut median isolated replan latency from 789 to 112 ms (7.1× faster). Median in-loop replan latency for that configuration fell from 862 to 114 ms.",
+      "In a separate closed-loop evaluation of 500 matched episodes, three-step FP16 eager execution succeeded in 78.4% of episodes versus 75.4% for the released policy. The paired difference was +3.0 percentage points (95% CI: −0.6 to +6.6), clearing the study’s −5-point non-inferiority margin.",
+      "Skipping observation refresh reduced task success in the tested variants. The results cover one checkpoint, one simulation suite, and one GPU model."
+    ],
+    "resources": [
+      {
+        "label": "Code & benchmark data",
+        "href": "https://github.com/Akgithub2028/Efficient-SmolVLA"
+      },
+      {
+        "label": "Interactive project site",
+        "href": "https://akgithub2028.github.io/Efficient-SmolVLA/"
+      }
+    ],
+    "primary": "#17232B",
+    "accentColor": "#F0F6F4",
+    "secondary": "#F1F5F4",
+    "fillColor": "#D0EDE8",
+    "menuColor": "#123F45",
+    "menuFontColor": "#F0F6F4",
+    "fluidColor": "#008E89"
+  },
+  {
     "id": "nexusagent",
     "title": "NexusAgent",
     "img": "/images/projects/nexusagent.webp",
@@ -67,6 +121,7 @@ const projects = [
   {
     "id": "voice-translator",
     "title": "Real-Time Voice Translator",
+    "menuTitle": "Voice Translator",
     "img": "/images/projects/voice-translator-demo.png",
     "link": "/projects/voice-translator",
     "date": "Sep — Oct 2026",

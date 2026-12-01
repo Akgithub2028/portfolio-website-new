@@ -12,34 +12,35 @@ function ProjectImages({ project }) {
   const isMobile = useIsMobile();
 
   const renderMediaContainer = useCallback(
-    ({ tag, src, isRight, index, title }) => {
+    ({ tag, src, isRight, alt = '', poster, caption }) => {
       if (tag === 'video') {
         return (
-          <div className={styles.videoContainer}>
-            <video loop muted autoPlay>
+          <figure className={styles.videoContainer}>
+            <video controls muted playsInline preload="metadata" poster={poster} aria-label={caption}>
               <source src={src} type="video/mp4" />
             </video>
-          </div>
+            {caption && <figcaption className="p-l">{caption}</figcaption>}
+          </figure>
         );
       }
       if (tag === 'small') {
         return (
           <div style={{ gridColumn: !isMobile ? (!isRight ? '1 / 9' : ' 9 / 17') : !isRight ? '1 / 4' : ' 4 / 7' }} className={styles.imageContainer}>
-            <Image priority sizes="100%" src={src} fill alt={`Image-${title}-${index}`} />
+            <Image priority sizes="100%" src={src} fill alt={alt} />
           </div>
         );
       }
       if (tag === 'big') {
         return (
           <div className={styles.bigContainer}>
-            <Image priority sizes="100%" src={src} fill alt={`Image-${title}-${index}`} />
+            <Image priority sizes="100%" src={src} fill alt={alt} />
           </div>
         );
       }
       if (tag === 'medium') {
         return (
           <div className={styles.mediumContainer}>
-            <Image priority sizes="100%" src={src} fill alt={`Image-${title}-${index}`} />
+            <Image priority sizes="100%" src={src} fill alt={alt} />
           </div>
         );
       }
@@ -51,7 +52,7 @@ function ProjectImages({ project }) {
   return (
     <section className={clsx(styles.root, 'layout-grid-inner')}>
       {project.images.map((image, index) => (
-        <Fragment key={`${project.title}-image-${index}`}>{renderMediaContainer({ ...image, index, title: project.title })}</Fragment>
+        <Fragment key={`${project.title}-image-${index}`}>{renderMediaContainer(image)}</Fragment>
       ))}
     </section>
   );
@@ -64,6 +65,9 @@ ProjectImages.propTypes = {
       PropTypes.shape({
         tag: PropTypes.string.isRequired,
         src: PropTypes.string.isRequired,
+        alt: PropTypes.string,
+        poster: PropTypes.string,
+        caption: PropTypes.string,
         isRight: PropTypes.bool,
       }),
     ).isRequired,

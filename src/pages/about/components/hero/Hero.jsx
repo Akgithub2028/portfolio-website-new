@@ -48,7 +48,7 @@ function Hero() {
   return (
     <section ref={rootRef} className={clsx(styles.root, 'layout-block-inner')}>
       <header className={styles.titleContainer}>
-        <h2 className={clsx(styles.title, 'h2')}>From a research question to an experiment, a model, and a working AI system.</h2>
+        <h2 className={clsx(styles.title, 'h2')}>I study how AI models learn, what they retain, and how efficiently they run.</h2>
       </header>
       <div className={styles.wrapper}>
         <div ref={heroImageRef} className={styles.imageContainer}>

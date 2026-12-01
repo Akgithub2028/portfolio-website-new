@@ -2,7 +2,7 @@
 export default {
   "person": {
     "name": "Aayaann Kausar",
-    "identity": "AI Engineer · Independent AI Researcher",
+    "identity": "AI Research Engineer",
     "email": "aayaannkausar@gmail.com",
     "github": "https://github.com/Akgithub2028",
     "linkedin": "https://www.linkedin.com/in/aayaann-kausar-8b2813344/",

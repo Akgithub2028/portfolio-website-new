@@ -8,6 +8,8 @@ import styles from '@src/pages/components/home/styles/home.module.scss';
 import useIsMobile from '@src/hooks/useIsMobile';
 import { useIsomorphicLayoutEffect } from '@src/hooks/useIsomorphicLayoutEffect';
 
+const introduction = 'I study how language models retain knowledge, how robot policies can replan faster, and how agents can ground decisions in evidence.';
+
 const moveRect = (rect, direction, gridWidth, gridHeight) => {
   const moveMap = {
     left: () => {
@@ -224,13 +226,12 @@ function Home() {
   return (
     <section ref={rootRef} className={clsx(styles.root)}>
       <div className={clsx(styles.topContainer, 'layout-grid-inner')}>
-        <div className={styles.leftContainer}>
-          <h2 className="h2">Engineering</h2>
-          <h2 className={clsx('h2', 'bold')}>Intelligent Systems</h2>
-        </div>
+        <h1 className={clsx(styles.leftContainer, 'h2')}>
+          AI Research <span className="bold">Engineer</span>
+        </h1>
         {!isMobile && (
           <h6 className={clsx('h6', styles.rightContainer)}>
-            I build AI agents and speech systems, and investigate how language models acquire and retain knowledge.
+            {introduction}
           </h6>
         )}
       </div>
@@ -250,7 +251,7 @@ function Home() {
       </div>
       {isMobile && (
         <div className={styles.rightContainerMobile}>
-          <h6 className="h6"> I build AI agents and speech systems, and investigate how language models acquire and retain knowledge.</h6>
+          <h6 className="h6">{introduction}</h6>
         </div>
       )}
 
