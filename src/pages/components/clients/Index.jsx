@@ -11,6 +11,18 @@ import { useIsomorphicLayoutEffect } from '@src/hooks/useIsomorphicLayoutEffect'
 import { useRef } from 'react';
 import { useWindowSize } from '@darkroom.engineering/hamo';
 
+function ScientificDiscoveryDirection() {
+  return (
+    <>
+      <AppearTitle><h4 className={clsx('h4', 'bold')}>Autonomous Scientific Discovery</h4></AppearTitle>
+      <AppearTitle>
+        <p className="p-l">I build agents that review scientific literature, propose competing hypotheses, and refine them through critique. Nova keeps the evidence and critiques available for researchers to review before deciding what to test.</p>
+      </AppearTitle>
+      <Link className={clsx('p-l', styles.directionLink)} href="/projects/nova">Explore Nova</Link>
+    </>
+  );
+}
+
 function RoboticsDirection() {
   return (
     <>
@@ -137,22 +149,12 @@ function Clients() {
         }}
         className={styles.second}
       >
-        <Badge name="agents" />
+        <Badge name="discovery" />
       </div>
       {isMobile ? <div className={styles.mobileEmptySecond} /> : null}
       {isMobile ? (
         <div className={styles.textMobile}>
-          <AppearTitle>
-            <h4 className={clsx('h4', 'bold')}>Agentic systems</h4>
-          </AppearTitle>
-          <AppearTitle>
-            <div className="p-l">{"NexusAgent coordinates retrieval,"}</div>
-<div className="p-l">{"guarded SQL, and evidence review"}</div>
-<div className="p-l">{"through LangGraph workflows."}</div>
-<div className="p-l">{"I build agents with explicit tool"}</div>
-<div className="p-l">{"permissions and traceable decisions."}</div>
-<div className="p-l">{"Nova applies these ideas to literature review and hypothesis critique."}</div>
-          </AppearTitle>
+          <ScientificDiscoveryDirection />
         </div>
       ) : null}
       {!isMobile ? (
@@ -166,17 +168,7 @@ function Clients() {
             <AppearTitle>
               <h6 className="h6">02</h6>
             </AppearTitle>
-            <AppearTitle>
-              <h4 className={clsx('h4', 'bold', styles.title)}>Agentic systems</h4>
-            </AppearTitle>
-            <AppearTitle>
-              <div className="p-l">{"NexusAgent coordinates retrieval,"}</div>
-<div className="p-l">{"guarded SQL, and evidence review"}</div>
-<div className="p-l">{"through LangGraph workflows."}</div>
-<div className="p-l">{"I build agents with explicit tool"}</div>
-<div className="p-l">{"permissions and traceable decisions."}</div>
-<div className="p-l">{"Nova applies these ideas to literature review and hypothesis critique."}</div>
-            </AppearTitle>
+            <ScientificDiscoveryDirection />
           </div>
           <div className={styles.fourthEmpty} />
         </>
